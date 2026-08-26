@@ -1,0 +1,38 @@
+# Copiar este bloque a:
+# C:\Users\TU_USUARIO\.codex\config.toml
+#
+# O usarlo como .codex/config.toml dentro de un proyecto confiable.
+
+[mcp_servers.n8n_vps]
+command = "node"
+args = ["C:/tools/n8n-mcp/src/index.js"]
+cwd = "C:/tools/n8n-mcp"
+enabled = true
+required = true
+startup_timeout_sec = 15
+tool_timeout_sec = 120
+default_tools_approval_mode = "writes"
+
+# Fase recomendada: coding completo + guardado como draft.
+# Publicación, despublicación y restore existen en el servidor,
+# pero deliberadamente NO están habilitados aquí.
+enabled_tools = [
+  "n8n_status",
+  "n8n_list_workflows",
+  "n8n_get_workflow",
+  "n8n_pull_workflow",
+  "n8n_validate_workflow_file",
+  "n8n_clone_workflow",
+  "n8n_create_from_file",
+  "n8n_push_workflow_file",
+  "n8n_list_executions",
+  "n8n_get_execution",
+  "n8n_list_snapshots"
+]
+
+# Cuando ya hayas validado el circuito y quieras controlar producción
+# desde Codex, agregá manualmente:
+#
+# "n8n_publish_workflow",
+# "n8n_unpublish_workflow",
+# "n8n_restore_snapshot"

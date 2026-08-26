@@ -1,0 +1,9 @@
+node_modules/
+.env
+snapshots/*
+!snapshots/.gitkeep
+
+# Por seguridad no versionamos workflows hasta auditar que no contengan
+# datos/pinData que no quieras guardar en Git.
+workflows/*.json
+!workflows/.gitkeep
